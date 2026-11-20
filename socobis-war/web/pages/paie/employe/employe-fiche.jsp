@@ -1,29 +1,25 @@
-<%@ page import="personnel.EmployeListe" %>
-<%@ page import="user.*" %>
-<%@ page import="bean.*" %>
-<%@ page import="utilitaire.*" %>
-<%@ page import="affichage.*" %>
-
-<%
-  try{
-    EmployeListe t = new EmployeListe();
-    t.setNomTable("v_employe_liste");
+    // Bloc 1 : on lit la vue des infos PERSONNELLES
+    EmployePerso t = new EmployePerso();
+    t.setNomTable("v_employe_perso");
     PageConsulte pc = new PageConsulte(t, request, (user.UserEJB) session.getValue("u"));
     String id = pc.getBase().getTuppleID();
-    pc.setTitre("Fiche employ&eacute;");
     String lien = (String) session.getValue("lien");
-    // TODO : titres lisibles avec pc.getChampByName("...").setLibelle("...")
-%>
-<div class="content-wrapper">
-  <h1 class="box-title"><%=pc.getTitre()%></h1>
-  <div class="box-fiche"><div class="box"><div class="box-body">
-      <% out.println(pc.getHtml()); %>
-      <% btn = "<a class='btn btn-secondary pull-right' href='" + lien + "?but=paie/employe/employe-modif.jsp&id=" + id + "' style='margin-right: 10px'>Modifier</a>"; %>
-      <% out.println(btn); %>
-       
-      <%-- TODO : boutons Embauche / Débauche / Changement de poste --%>
-  </div></div></div>
-</div>
-<%
-  } catch (Exception e) { e.printStackTrace(); }
-%>
+    pc.setTitre("Informations personnelles");
+
+    // Bloc 2 : titres lisibles
+    pc.getChampByName("id").setLibelle("ID");
+    pc.getChampByName("nom").setLibelle("Nom");
+    pc.getChampByName("prenom").setLibelle("Pr&eacute;nom");
+    pc.getChampByName("date_naissance").setLibelle("Date de naissance");
+    pc.getChampByName("lieu_naissance_commune").setLibelle("Lieu de naissance");
+    pc.getChampByName("sexe").setLibelle("Sexe");
+    pc.getChampByName("numero_cin").setLibelle("N&deg; CIN");
+    pc.getChampByName("date_cin").setLibelle("Date CIN");
+    pc.getChampByName("nationalite").setLibelle("Nationalit&eacute;");
+    pc.getChampByName("adresse").setLibelle("Adresse");
+    pc.getChampByName("fokotany").setLibelle("Fokotany");
+    pc.getChampByName("telephone").setLibelle("T&eacute;l&eacute;phone");
+    pc.getChampByName("mail").setLibelle("Mail");
+    pc.getChampByName("situation_matrimonial").setLibelle("Situation matrimoniale");
+    pc.getChampByName("mere").setLibelle("M&egrave;re");
+    pc.getChampByName("pere").setLibelle("P&egrave;re");

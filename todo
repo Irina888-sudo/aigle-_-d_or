@@ -1,12 +1,15 @@
-I- Lancer le projet [Ok]
-    -Postgres[Ok]
-    -Java[Ok]
+Voici l'alea suivant et si on abandonne celui la et je prends juste les listes des employes avec info perso qui existe deja 
+Principe candidature
+1-Creer table candidat 
+    -meme info que info personnel mais il ya une champ de qualification
 
-II-
+2- Dans table post on ajoute un minimun de qualification pour chque post 
+
+3- If minimum qualification -> erreur 
+if else ranger dans la liste info personnel
+
+Regle : obliger d'utiliser APJ 
 
 
+Si vous avez des questions vous pouvez me lesposer
 
-Ne pas toucher à personnel-liste.jsp (la maintenance continue de marcher).
-Nouvelle page paie/employe/employe-liste.jsp, avec la même mise en page : liste à gauche, fiche à droite.
-Source de données : une vue v_employe_complet (log_personnel + paie_info_personnel + libellé paie_fonction).
-Historique : mouvement_employe comme seul journal.

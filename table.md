@@ -132,3 +132,5 @@ LIEN E : LEFT JOIN  type_contrat (t)
  paie_fonction (f)  type_contrat (t)
 
 =====================================================
+
+
