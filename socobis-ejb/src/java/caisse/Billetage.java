@@ -19,7 +19,7 @@ public class Billetage extends ClassMAPTable {
         this.setId(makePK());
     }
 
-    @Override
+    @Override 
     public String getTuppleID() {
         return id;
     }
