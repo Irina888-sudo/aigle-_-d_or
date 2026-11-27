@@ -1,6 +1,26 @@
-1- Comprendre le structure 
-2- Integrer la TypeMagasin
-    - Chercher comment le faire 
-    - Modifier la fonction construirePK
-    -
+But : Ajouter un CA mensuel 
+ 1- Comprendre le process de CA journalier
+    -Table
+    -page
+    -Requete
+    -Fonction
+
+2- Ajout d'onglet CA mensuel
+    - Modifier selon la base de donnee
+    - Afficher dans l onglet
     
+3- Creation SQL 
+    - trouver la table et la requete
+    - modifier jour en semaine 
+
+4- Metier HahMap
+    - Stocker par semaine dans hashmap
+    - Faire un fonction
+    - Somme par semaine 
+
+5- Affichage simple
+    -Sysout   
+
+6- Affichage finale 
+    -copie colle fichier d'affichage.jsp 
+    -modification page 
