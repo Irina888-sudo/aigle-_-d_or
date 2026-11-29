@@ -8,6 +8,9 @@ Arret postgres
 redenarre postgres
 & "D:\don't touch\PostgreSQL\18\bin\pg_ctl.exe" -D "D:\don't touch\PostgreSQL\18\data" -l "D:\don't touch\PostgreSQL\18\data\demarrage.log" start
 
+veifier 
+& "D:\don't touch\PostgreSQL\18\bin\pg_ctl.exe" -D "D:\don't touch\PostgreSQL\18\data" status
+
 -----------------------------
 ant
 $env:JAVA_HOME = "D:\don't touch\jdk1.8.0_441"
