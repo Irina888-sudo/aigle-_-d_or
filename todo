@@ -24,3 +24,66 @@ But : Ajouter un CA mensuel
 6- Affichage finale 
     -copie colle fichier d'affichage.jsp 
     -modification page 
+
+
+
+BASE DE DONNEES
+Dans Bruel.sql
+INSERT INTO MENUDYNAMIQUE (ID, LIBELLE, ICONE, HREF, RANG, NIVEAU, ID_PERE) VALUES ('MNDN00000001148', 'CA hebdomadaire', 'bar_chart', 'module.jsp?but=vente/ca/ca-calendrier-v3.jsp', 6, 3, 'MNDN000000010');
+
+
+Dans 2026-04-21.sql
+UPDATE menudynamique SET href = 'module.jsp?but=vente/analyse/ca-calendrier-v3.jsp' WHERE id = 'MNDN00000001148';
+
+
+INTERFACE
+Creation de page D:\Documents\GitHub\aigle-_-d_or\socobis-war\web\pages\vente\analyse\ca-calendrier-v3.jsp
+Copie colle
+Modification
+
+
+Logique metier
+CalendarUtil.java : programmation de tous les dates
+    -
+CaJourDetailPourCalendrier.java : correspond aux colonnes de la vue SQL CA_JOUR_DETAILS_CA
+    - ou il y a la table 
+
+
+D:\Documents\GitHub\aigle-_-d_or\socobis-ejb\src\java\vente\CaCalendrier.java
+    -Ajout de fonction total par semaine
+
+
+
+
+Les SQL
+view : CA_JOUR_DETAILS_CA
+2025-12-10-Fandresena.sql
+ 2025-12-23_Bruel-2.sql,
+ 2026-10-20-15_00-aigledor0110-migration-vues-postgres.sql,
+
+la liste des jours : 
+VENTE_CPL ;
+VENTECPLJOUR ;
+V_JOURS_2016_NOW.
+JOURSEMAINE
+CA_JOURNALIER ;
+CA_JOURNALIER_UNION_GP ;
+CA_JOUR_DETAILS_CA
+
+
+Breadcrumb
+breadcrumb-dico.js 
+Définit les textes affichés dans le fil d’Ariane pour ca-calendrier-v2
+
+
+
+
+
+
+
+
+
+
+
+
+

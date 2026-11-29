@@ -18,6 +18,7 @@ public class CaCalendrier {
     HashMap<String, Vector> reservations;
     int [] jours;
     HashMap<String,Double[]> total = new HashMap<>();
+    
     public CaCalendrier(String dtMin,String dtMax) throws Exception {
         Connection c=null;
         try {
