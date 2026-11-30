@@ -111,9 +111,9 @@
             dateEncours = aujourdHui.format(formatter);
         }
 
-        String debutEtFinDeSemaine[]=CalendarUtil.getDebutFinAnnee(dtJour,request.getParameter("moisDebut"),request.getParameter("anneeDebut"),request.getParameter("moisFin"),request.getParameter("anneeFin"));
+        String debutEtFinDePeriode[]=CalendarUtil.getDebutFinAnnee(dtJour,request.getParameter("moisDebut"),request.getParameter("anneeDebut"),request.getParameter("moisFin"),request.getParameter("anneeFin"));
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
-        CaCalendrier eta=new CaCalendrier(debutEtFinDeSemaine[0],debutEtFinDeSemaine[1]);
+        CaCalendrier eta=new CaCalendrier(debutEtFinDePeriode[0],debutEtFinDePeriode[1]);
         String[] listeDate=eta.getListeMois();
         int [] listeJours=eta.getJours();
         HashMap<String,Double[]> total = eta.getTotal();
@@ -125,8 +125,8 @@
         if (queryString != null) {
             urlComplete += "?" + queryString;
         }
-        String lienPrecedent = UrlUtils.modifierParametreDansUrl(urlComplete,"d" ,CalendarUtil.castDateToFormat(debutEtFinDeSemaine[2],formatter,DateTimeFormatter.ofPattern("yyyy-MM-dd")));
-        String lienSuivant = UrlUtils.modifierParametreDansUrl(urlComplete,"d" ,CalendarUtil.castDateToFormat(debutEtFinDeSemaine[3],formatter,DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+        String lienPrecedent = UrlUtils.modifierParametreDansUrl(urlComplete,"d" ,CalendarUtil.castDateToFormat(debutEtFinDePeriode[2],formatter,DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+        String lienSuivant = UrlUtils.modifierParametreDansUrl(urlComplete,"d" ,CalendarUtil.castDateToFormat(debutEtFinDePeriode[3],formatter,DateTimeFormatter.ofPattern("yyyy-MM-dd")));
 
         String temp="";
         temp=temp+ "<div class=\"modal fade\" id=\"linkModal\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"linkModalLabel\" aria-hidden=\"true\">\r\n" +
@@ -139,7 +139,7 @@
                 "   </div>\r\n" + //
                 "  </div>\r\n" + //
                 "</div>";
-        String bute = "vente/analyse/ca-calendrier-v2.jsp";
+        String bute = "vente/analyse/ca-calendrier-v3.jsp";
 
         String[] mois = {
                 "Janvier", "F&eacute;vrier", "Mars",
@@ -150,7 +150,7 @@
 %>
 <div class="content-wrapper">
     <section class="content-header">
-        <h1>Tableau CA Journalier</h1>
+        <h1>Tableau CA hebdomadaire</h1>
     </section>
     <div style="width: 100%;display: flex;justify-content: space-between;align-items: end">
         <form class="col-md-6 col-xs-12 nopadding" action="<%=lien%>?but=<%= bute %>" method="Get" style="border-radius: 8px;display: flex;align-items: end;">
