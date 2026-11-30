@@ -1,4 +1,5 @@
 package utils;
+import java.sql.Date;
 import java.text.SimpleDateFormat;
 import java.time.DayOfWeek;
 import java.time.Duration;
@@ -8,12 +9,11 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.sql.Date;
 import java.util.List;
 
 public class CalendarUtil {
-
-    public static String[] getDebutEtFinDeSemaine(String dateStr) {
+    //"18/11/2026" → ["16/11", "22/11", "15/11", "23/11"]
+    public static String[] getDebutEtFinDeSemaine(String dateStr) { //Cela peut servir à afficher une semaine dans un calendrier, avec ses limites et les jours voisins.
         String[] debutEtFinDeSemaine = new String[4];
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -39,7 +39,9 @@ public class CalendarUtil {
         return debutEtFinDeSemaine;
     }
 
-    public static String[] getDebutEtFinDuMois(String dateStr) {
+//"18/11/2026" → ["01/11", "30/11", "31/10", "01/12"]
+// sert à trouver les limites d'un mois à partir d'une date donnée, ainsi que le dernier jour du mois précédent et le premier jour du mois suivant.
+    public static String[] getDebutEtFinDuMois(String dateStr) { 
         String[] debutEtFinDeSemaine = new String[4];
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -65,11 +67,14 @@ public class CalendarUtil {
         return debutEtFinDeSemaine;
     }
 
+    //3 → "Mars"
     public static String getMonthName (int numMois){
         String [] mois = new String[]{"Janvier","Fevrier","Mars","Avril","Mais","Juin","Juillet","Aout","Septembre","Octobre","Novembre","Decembre"};
         return mois[numMois-1];
     }
 
+    //"30/11/2026" → "2026-11-30"
+//Imagine que tu as une date écrite comme 30/11/2026, mais que tu souhaites l'afficher comme 2026-11-30.
     public static String castDateToFormat(String date,DateTimeFormatter inputFormatter,DateTimeFormatter outputFormatter){
         if (inputFormatter!=null && outputFormatter!=null){
             LocalDate localDate = LocalDate.parse(date,inputFormatter);
@@ -78,6 +83,7 @@ public class CalendarUtil {
         return date;
     }
 
+    //Mars à mai 2026 → ["01/03", "31/05", "28/02", "01/06"]
     public static String[] getDebutFinAnnee(LocalDate date,String moisDebut,String anneeDebut,String moisFin,String anneeFin) {
         int anneeDebut_int = date.getYear();
         int anneeFin_int = date.getYear();
@@ -106,6 +112,8 @@ public class CalendarUtil {
                 finSuite.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))};
     }
 
+
+//"14:30" → true
     public static boolean isValidTime(String time) {
         time = formatTimeToHMS(time);
         // Expression régulière pour le format HH:MM:SS
@@ -113,6 +121,7 @@ public class CalendarUtil {
         return time != null && time.matches(regex);
     }
 
+//"14:30" → "14:30:00"
     public static String formatTimeToHMS(String time) {
         // Expression régulière pour le format HH:MM:SS
         if (time!=null){
@@ -126,7 +135,7 @@ public class CalendarUtil {
         }
         return time;
     }
-
+//"01:30:00" → 5400
     public static int HMSToSecond(String heure){
         if (heure!=null){
             heure = formatTimeToHMS(heure);
@@ -136,6 +145,7 @@ public class CalendarUtil {
         return 0;
     }
 
+//5400 → "01:30:00"
     public static String secondToHMS(long seconds){
         Duration duration = Duration.ofSeconds(seconds);
         long hours = duration.toHours();
@@ -145,6 +155,7 @@ public class CalendarUtil {
         return String.format("%02d:%02d:%02d", hours, minutes, secs);
     }
 
+//01/12 au 15/12, lundi et mercredi → [02/12, 07/12, 09/12, 14/12]
     public static List<Date> genererDatesParFrequence(Date dateDebut, Date dateFin, String[] jours) {
         List<Date> dates = new ArrayList<>();
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
@@ -175,6 +186,7 @@ public class CalendarUtil {
         return dates;
     }
 
+//"lundi" → Calendar.MONDAY    
     private static int jourVersCalendar(String jour) {
         switch (jour.toLowerCase()) {
             case "lundi": return Calendar.MONDAY;

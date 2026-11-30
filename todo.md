@@ -27,41 +27,38 @@ But : Ajouter un CA mensuel
 
 
 
-BASE DE DONNEES
-Dans Bruel.sql
-INSERT INTO MENUDYNAMIQUE (ID, LIBELLE, ICONE, HREF, RANG, NIVEAU, ID_PERE) VALUES ('MNDN00000001148', 'CA hebdomadaire', 'bar_chart', 'module.jsp?but=vente/ca/ca-calendrier-v3.jsp', 6, 3, 'MNDN000000010');
+# I-BASE DE DONNEES [OKAY]
+Dans Bruel.sql [OKAY]
+INSERT INTO MENUDYNAMIQUE (ID, LIBELLE, ICONE, HREF, RANG, NIVEAU, ID_PERE) VALUES ('MNDN00000001148', 'CA hebdomadaire', 'bar_chart', 'module.jsp?but=vente/ca/ca-calendrier-v3.jsp', 2, 3, 'MNDN000000010');
 
-
-Dans 2026-04-21.sql
+Dans 2026-04-21.sql [OKAY]
 UPDATE menudynamique SET href = 'module.jsp?but=vente/analyse/ca-calendrier-v3.jsp' WHERE id = 'MNDN00000001148';
 
 
-INTERFACE
-Creation de page D:\Documents\GitHub\aigle-_-d_or\socobis-war\web\pages\vente\analyse\ca-calendrier-v3.jsp
-Copie colle
-Modification
+ # II-INTERFACE
+    # 1-Creation de page D:\Documents\GitHub\aigle-_-d_or\socobis-war\web\pages\vente\analyse\ca-calendrier-v3.jsp [OKAY]
+    Copie colle [OKAY]
+    Modification 
 
 
-Logique metier
-CalendarUtil.java : programmation de tous les dates
-    -
-CaJourDetailPourCalendrier.java : correspond aux colonnes de la vue SQL CA_JOUR_DETAILS_CA
-    - ou il y a la table 
+    # 2-Logique metier
+    CalendarUtil.java : programmation de tous les dates,Fournit des outils pour manipuler les dates
+        -
+    # 3-CaJourDetailPourCalendrier.java : correspond aux colonnes de la vue SQL CA_JOUR_DETAILS_CA, Contient les informations d'une journée
+        - ou il y a la table 
 
 
-D:\Documents\GitHub\aigle-_-d_or\socobis-ejb\src\java\vente\CaCalendrier.java
-    -Ajout de fonction total par semaine
+    # 4-CaCalendrier.java : Organise les informations du calendrier
+        -Ajout de fonction total par semaine
 
 
-
-
-Les SQL
+ # III-Les SQL
 view : CA_JOUR_DETAILS_CA
 2025-12-10-Fandresena.sql
  2025-12-23_Bruel-2.sql,
  2026-10-20-15_00-aigledor0110-migration-vues-postgres.sql,
 
-la liste des jours : 
+# IV-la liste des jours : 
 VENTE_CPL ;
 VENTECPLJOUR ;
 V_JOURS_2016_NOW.
@@ -71,7 +68,7 @@ CA_JOURNALIER_UNION_GP ;
 CA_JOUR_DETAILS_CA
 
 
-Breadcrumb
+# V- Breadcrumb
 breadcrumb-dico.js 
 Définit les textes affichés dans le fil d’Ariane pour ca-calendrier-v2
 

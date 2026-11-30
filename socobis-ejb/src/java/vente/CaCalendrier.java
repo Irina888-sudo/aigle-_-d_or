@@ -9,8 +9,8 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
 import java.util.*;
-import java.util.Locale;
 
+//gérer les réservations sur une période, les organiser par mois et par jour, puis calculer les montants totaux et moyens.
 public class CaCalendrier {
     String[] listeMois;
     HashMap<String, Map<String, List<CaJourDetailPourCalendrier>>> caMensuels;
@@ -18,7 +18,8 @@ public class CaCalendrier {
     HashMap<String, Vector> reservations;
     int [] jours;
     HashMap<String,Double[]> total = new HashMap<>();
-    
+
+//new CaCalendrier("01/11/2026", "30/11/2026") → crée un calendrier pour novembre 2026.    
     public CaCalendrier(String dtMin,String dtMax) throws Exception {
         Connection c=null;
         try {
@@ -40,18 +41,21 @@ public class CaCalendrier {
         }
     }
 
+    //Retourne [1, 2, 3, ..., 31]
     public int[] getJours() {
         return jours;
     }
 
+    //setJours(new int[]{1,2,3}) → stocke [1,2,3].
     public void setJours(int[] jours) {
         this.jours = jours;
     }
-
+    //Retourne ["01/11/2026", "02/11/2026", ...].
     public String[] getListeDate() {
         return listeDate;
     }
 
+//01/11 au 03/11 → [01/11, 02/11, 03/11]
     public void setListeDate(String dtMin,String dtMax) {
 //        if(Utilitaire.diffJourDaty(dtMax,dtMin)<0)throw new Exception("Date sup inferieur a date Inf");
         int day = Utilitaire.diffJourDaty(dtMax, dtMin);
@@ -66,6 +70,7 @@ public class CaCalendrier {
         return reservations;
     }
 
+//setReservations("01/11/2026", "30/11/2026", c) → charge les réservations de cette période.
     public void setReservations(String dMin,String dMax,Connection c) throws Exception {
         CaJourDetailPourCalendrier res = new CaJourDetailPourCalendrier();
         if(dMin==null||dMin.compareToIgnoreCase("")==0)dMin=Utilitaire.formatterDaty(Utilitaire.getDebutSemaine(Utilitaire.dateDuJourSql())) ;
@@ -95,6 +100,7 @@ public class CaCalendrier {
         }
     }
 
+//Du 15/11/2026 au 10/01/2027 → ["novembre 2026", "décembre 2026", "janvier 2027"].
     private String[] genererTousLesMois() {
         if (listeDate == null || listeDate.length == 0) {
             return new String[]{};
@@ -119,6 +125,7 @@ public class CaCalendrier {
         return moisMap.keySet().toArray(new String[]{});
     }
 
+//Données du 01/11 et 02/11 → groupe Novembre.    
     public HashMap<String, Map<String,List<CaJourDetailPourCalendrier>>> fusionParMois(HashMap<String, Vector> caJour) {
         HashMap<String, Map<String,List<CaJourDetailPourCalendrier>>> resultat = new LinkedHashMap<>();
         DateTimeFormatter inputFormat = DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.FRANCE);
@@ -139,6 +146,8 @@ public class CaCalendrier {
         return resultat;
     }
 
+
+//Si novembre contient 100 000 Ar et 200 000 Ar → total = 300 000 Ar, moyenne = 150 000 Ar.
     public void setTotal() {
         // total[0] - Montant Total
         // total[1] - Moyenne Total
@@ -164,14 +173,17 @@ public class CaCalendrier {
         }
     }
 
+    //Retourne HashMap<String, Double[]> : total["novembre 2026"] = [300000.0, 150000.0].
     public HashMap<String, Double[]> getTotal() {
         return total;
     }
 
+    //["novembre 2026", "décembre 2026"]
     public String[] getListeMois() {
         return listeMois;
     }
 
+    //setListeMois(new String[]{"janvier 2027"}) → remplace la liste.
     public void setListeMois(String[] listeMois) {
         this.listeMois = listeMois;
     }
