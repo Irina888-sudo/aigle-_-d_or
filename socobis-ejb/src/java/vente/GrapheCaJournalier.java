@@ -27,7 +27,8 @@ public class GrapheCaJournalier extends ClassMAPTable {
         if (mois > 0) {
             where += " AND mois = " + mois;
         }
-
+        
+//Elle va associer une date à un montant. 
         CaJournalier[] all = (CaJournalier[]) CGenUtil.rechercher(new CaJournalier(), null, null, where);
 
         Map<String, Double> data = new LinkedHashMap<>();

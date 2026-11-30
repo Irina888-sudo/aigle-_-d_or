@@ -1,86 +1,85 @@
-But : Ajouter un CA mensuel 
- 1- Comprendre le process de CA journalier
-    -Table
-    -page
-    -Requete
-    -Fonction
+# Parcours : comprendre le CA journalier puis créer le CA hebdomadaire
 
-2- Ajout d'onglet CA mensuel
-    - Modifier selon la base de donnee
-    - Afficher dans l onglet
-    
-3- Creation SQL 
-    - trouver la table et la requete
-    - modifier jour en semaine 
+## Objectif
 
-4- Metier HahMap
-    - Stocker par semaine dans hashmap
-    - Faire un fonction
-    - Somme par semaine 
+Suivre le chemin des données du CA journalier, de la base jusqu'à l'écran, puis réutiliser cette compréhension pour créer le CA hebdomadaire. Avancer dans l'ordre et coder soi-même après avoir répondu aux questions de chaque étape.
 
-5- Affichage simple
-    -Sysout   
+## 1. Partir de la page affichée
 
-6- Affichage finale 
-    -copie colle fichier d'affichage.jsp 
-    -modification page 
+- [ ] Lire `socobis-war/web/pages/vente/analyse/ca-calendrier-v2.jsp`.
+- [OKAY] Repérer les paramètres envoyés par le formulaire et les dates calculées.
+- [ ] Repérer où la page crée `CaCalendrier` et quelles méthodes elle appelle.
+- [ ] Repérer comment les données et les totaux sont placés dans le tableau HTML.
+- [ ] Résumer le trajet : paramètres → logique Java → données → affichage.
 
+## 2. Suivre la logique Java appelée par cette page
 
+- [ ] Lire `socobis-ejb/src/java/vente/CaCalendrier.java`.
+- [ ] Comprendre, dans cet ordre :
+  - le constructeur et l'ordre des traitements ;
+  - `setReservations()` : comment les données sont lues ;
+  - `fusionParMois()` : comment elles sont rangées par mois puis par jour ;
+  - `setTotal()` : comment les montants sont additionnés ;
+  - `getReservationByTime()` et les accesseurs utilisés par la JSP.
+- [ ] Lire `socobis-ejb/src/java/vente/CaJourDetailPourCalendrier.java` pour identifier les champs de chaque ligne de donnée.
+- [ ] Lire `socobis-ejb/src/java/utils/CalendarUtil.java` pour comprendre la période et les dates.
+- [ ] Dessiner le rangement des données avec un petit exemple : mois → jour → montants.
 
-# I-BASE DE DONNEES [OKAY]
-Dans Bruel.sql [OKAY]
-INSERT INTO MENUDYNAMIQUE (ID, LIBELLE, ICONE, HREF, RANG, NIVEAU, ID_PERE) VALUES ('MNDN00000001148', 'CA hebdomadaire', 'bar_chart', 'module.jsp?but=vente/ca/ca-calendrier-v3.jsp', 2, 3, 'MNDN000000010');
+## 3. Vérifier la source dans PostgreSQL
 
-Dans 2026-04-21.sql [OKAY]
-UPDATE menudynamique SET href = 'module.jsp?but=vente/analyse/ca-calendrier-v3.jsp' WHERE id = 'MNDN00000001148';
+- [ ] Dans `psql`, utiliser `\d+ public.ca_jour_details_ca` pour lire les colonnes et la définition de la vue.
+- [ ] Comprendre quelle source fournit les montants et comment les données sont regroupées.
+- [ ] Repérer les règles d'exclusion ou de filtrage dans la définition SQL.
+- [ ] Comparer la définition de la base avec les scripts du dépôt, notamment :
+  - `bdd/2025/socobis/2025-12-10-Fandresena.sql`
+  - `bdd/2025/socobis/achat/2025-12-23_Bruel-2.sql`
+  - `bdd-async/postgres/2026/2026-10/2026-10-20-15_00-aigledor0110-migration-vues-postgres.sql`
+- [ ] Vérifier la définition réellement installée en base : elle fait foi si elle diffère des scripts.
 
+## 4. Distinguer les deux chemins « journalier »
 
- # II-INTERFACE
-    # 1-Creation de page D:\Documents\GitHub\aigle-_-d_or\socobis-war\web\pages\vente\analyse\ca-calendrier-v3.jsp [OKAY]
-    Copie colle [OKAY]
-    Modification 
+- [ ] Comprendre que `ca-calendrier-v2.jsp` utilise `CaCalendrier` et `CA_JOUR_DETAILS_CA` pour son tableau calendrier.
+- [ ] Lire `socobis-ejb/src/java/vente/GrapheCaJournalier.java` séparément.
+- [ ] Comprendre que `getDataChart()` lit `CA_JOURNALIER` pour fournir les données d'un graphique, sous la forme date → montant.
+- [ ] Comprendre que `getDataChartCaMensuel()` lit `CA_MENSUEL` pour fournir les données d'un graphique, sous la forme mois → montant.
+- [ ] Ne pas confondre ces méthodes de graphiques avec le chemin du tableau calendrier ; les réutiliser seulement si le CA hebdomadaire a aussi besoin d'un graphique.
 
+## 5. Définir précisément ce que signifie « semaine »
 
-    # 2-Logique metier
-    CalendarUtil.java : programmation de tous les dates,Fournit des outils pour manipuler les dates
-        -
-    # 3-CaJourDetailPourCalendrier.java : correspond aux colonnes de la vue SQL CA_JOUR_DETAILS_CA, Contient les informations d'une journée
-        - ou il y a la table 
+- [ ] Choisir et noter la règle métier avant de coder : semaine du lundi au dimanche, autre découpage, semaine traversant deux mois/années, etc.
+- [ ] Décider comment nommer une semaine dans l'écran et dans les données.
+- [ ] Déterminer ce qui doit être affiché : total par semaine, détail par jour, moyenne, ou combinaison.
+- [ ] Vérifier comment traiter une semaine sans vente et les périodes partielles au début ou à la fin.
+- [ ] Comparer la règle choisie avec les champs de semaine disponibles dans `CA_JOUR_DETAILS_CA`, sans supposer qu'ils correspondent automatiquement à la règle voulue.
 
+## 6. Concevoir le regroupement hebdomadaire avant l'implémentation
 
-    # 4-CaCalendrier.java : Organise les informations du calendrier
-        -Ajout de fonction total par semaine
+- [ ] Écrire sur papier un exemple de quelques journées réparties sur deux semaines.
+- [ ] Décrire la clé qui identifiera chaque semaine et la valeur qui y sera rangée.
+- [ ] Décrire comment plusieurs montants journaliers deviendront un total hebdomadaire.
+- [ ] Identifier le niveau où le regroupement doit se faire (SQL ou Java) en le comparant au chemin journalier.
+- [ ] Vérifier que les semaines qui traversent un mois ou une année ne sont ni coupées ni comptées deux fois.
 
+## 7. Créer et vérifier le CA hebdomadaire
 
- # III-Les SQL
-view : CA_JOUR_DETAILS_CA
-2025-12-10-Fandresena.sql
- 2025-12-23_Bruel-2.sql,
- 2026-10-20-15_00-aigledor0110-migration-vues-postgres.sql,
+- [x] Entrée de menu « CA hebdomadaire » ajoutée dans `bdd/2025/socobis/achat/2025-12-23_Bruel.sql`.
+- [x] Le lien du menu pointe vers `vente/analyse/ca-calendrier-v3.jsp` dans `bdd-async/2026/2026-04/2026-04-21.sql`.
+- [x] Page créée : `socobis-war/web/pages/vente/analyse/ca-calendrier-v3.jsp`.
+- [ ] Vérifier que le menu pointe vers la bonne page et que la page est accessible.
+- [ ] Avant de modifier la page, expliquer le rôle prévu de chaque fichier et le trajet des données hebdomadaires.
+- [ ] Implémenter soi-même le regroupement et l'affichage, en suivant le parcours compris plus haut.
+- [ ] Tester des dates normales, une semaine chevauchant deux mois, une semaine chevauchant deux années, et une période sans données.
+- [ ] Comparer quelques totaux affichés avec une requête SQL indépendante.
 
-# IV-la liste des jours : 
-VENTE_CPL ;
-VENTECPLJOUR ;
-V_JOURS_2016_NOW.
-JOURSEMAINE
-CA_JOURNALIER ;
-CA_JOURNALIER_UNION_GP ;
-CA_JOUR_DETAILS_CA
+## Repères rapides
 
-
-# V- Breadcrumb
-breadcrumb-dico.js 
-Définit les textes affichés dans le fil d’Ariane pour ca-calendrier-v2
-
-
-
-
-
-
-
-
-
-
-
-
-
+| Rôle | Fichier ou objet |
+|---|---|
+| Tableau CA journalier | `socobis-war/web/pages/vente/analyse/ca-calendrier-v2.jsp` |
+| Organisation des données du calendrier | `socobis-ejb/src/java/vente/CaCalendrier.java` |
+| Structure d'une ligne de détail | `socobis-ejb/src/java/vente/CaJourDetailPourCalendrier.java` |
+| Calculs de dates | `socobis-ejb/src/java/utils/CalendarUtil.java` |
+| Données des graphiques journalier/mensuel | `socobis-ejb/src/java/vente/GrapheCaJournalier.java` |
+| Vue détaillée utilisée par le calendrier | `CA_JOUR_DETAILS_CA` |
+| Vue journalière utilisée pour un graphique | `CA_JOURNALIER` |
+| Vue mensuelle utilisée pour un graphique | `CA_MENSUEL` |
