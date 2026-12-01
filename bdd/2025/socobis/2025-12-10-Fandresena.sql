@@ -106,39 +106,43 @@ WHERE NOT EXISTS (
 );
 ---------------------------------SEMAINE--------------------------------------------
 
+
 CREATE OR REPLACE VIEW CA_HEBDOMADAIRE AS
-  WITH agg AS (
-  SELECT
-    TRUNC(daty) AS jour,
-    SUM(putotal) AS montant
-  FROM vente_details_cpl_2_visee
-  GROUP BY TRUNC(daty)
+WITH agg AS (
+    SELECT
+        TRUNC(daty) AS jour,
+        SUM(putotal) AS montant
+    FROM vente_details_cpl_2_visee
+    GROUP BY TRUNC(daty)
 ),
+ 
+
 agg_semaine AS (
-  SELECT
-    EXTRACT(YEAR FROM jour)  AS annee,
-    EXTRACT(MONTH FROM jour) AS mois,
-    EXTRACT(WEEK FROM jour) AS semaine,
-    
-    TO_CHAR(jour, 'Month', 'NLS_DATE_LANGUAGE=FRENCH', semaine) AS semainelib,
-    SUM(montant) AS montant
-  FROM agg
-  GROUP BY
-    EXTRACT(YEAR FROM jour),
-    EXTRACT(MONTH FROM jour),
-    TO_CHAR(WEEK FROM jour),
-    TO_CHAR(jour, 'Month', semaine, 'NLS_DATE_LANGUAGE=FRENCH') AS semainelib
+    SELECT
+        EXTRACT(YEAR FROM jour) AS annee,
+        EXTRACT(MONTH FROM jour) AS mois,
+        TO_CHAR(jour, 'WW') AS semaine,
+        'Semaine ' || TO_CHAR(jour, 'WW') AS semainelib,
+        SUM(montant) AS montant
+    FROM agg
+    GROUP BY
+        EXTRACT(YEAR FROM jour),
+        EXTRACT(MONTH FROM jour),
+        TO_CHAR(jour, 'WW')
 )
-SELECT ANNEE,MOIS,SEMAINELIB,MONTANT
+
+SELECT
+    s.annee,
+    s.mois,
+    s.semainelib,
+    s.montant
 FROM agg_semaine s
 WHERE NOT EXISTS (
     SELECT 1
     FROM ca_jour j
-    WHERE EXTRACT(YEAR  FROM j.daty) =s.annee
-      AND EXTRACT(MONTH FROM j.daty) =s.mois
-      AND EXTRACT(WEEK FROM j.daty) =s.semaine
-      GROUP BY 
-      TO_CHAR(j.daty, 'Month', 'NLS_DATE_LANGUAGE=FRENCH', EXTRACT(WEEK FROM j.daty)
+    WHERE EXTRACT(YEAR FROM j.daty) = s.annee
+      AND EXTRACT(MONTH FROM j.daty) = s.mois
+      AND TO_CHAR(j.daty, 'WW') = s.semaine
 );
 
 
