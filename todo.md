@@ -27,10 +27,10 @@ Suivre le chemin des données du CA journalier, de la base jusqu'à l'écran, pu
 
 ## 3. Vérifier la source dans PostgreSQL
 
-- [ ] Dans `psql`, utiliser `\d+ public.ca_jour_details_ca` pour lire les colonnes et la définition de la vue.
-- [ ] Comprendre quelle source fournit les montants et comment les données sont regroupées.
-- [ ] Repérer les règles d'exclusion ou de filtrage dans la définition SQL.
-- [ ] Comparer la définition de la base avec les scripts du dépôt, notamment :
+- [OKAY ] Dans `psql`, utiliser `\d+ public.ca_jour_details_ca` pour lire les colonnes et la définition de la vue.
+- [ OKAY] Comprendre quelle source fournit les montants et comment les données sont regroupées.
+- [ OKAY] Repérer les règles d'exclusion ou de filtrage dans la définition SQL.
+- [OKAY ] Comparer la définition de la base avec les scripts du dépôt, notamment :
   - `bdd/2025/socobis/2025-12-10-Fandresena.sql`
   - `bdd/2025/socobis/achat/2025-12-23_Bruel-2.sql`
   - `bdd-async/postgres/2026/2026-10/2026-10-20-15_00-aigledor0110-migration-vues-postgres.sql`
@@ -83,3 +83,23 @@ Suivre le chemin des données du CA journalier, de la base jusqu'à l'écran, pu
 | Vue détaillée utilisée par le calendrier | `CA_JOUR_DETAILS_CA` |
 | Vue journalière utilisée pour un graphique | `CA_JOURNALIER` |
 | Vue mensuelle utilisée pour un graphique | `CA_MENSUEL` |
+
+
+
+
+
+Les parties que j'ai modifier 
+Bruel.sql : creation onglet et lien
+2025-12-10-Fandresena.sql : creation view
+Creation de ca-calendrier-v3.jsp :
+GrapheCaJournalier.java
+
+
+
+CaJourDetailPourCalendrier.java : Classe Java qui représente une ligne de CA_JOUR_DETAILS_CA. Elle contient toutes les valeurs d’un jour.
+
+CalendarUtil.java : Calcule la période demandée avec les mois et années du formulaire.
+
+CaCalendrier.java : Classe principale du calendrier. Elle demande les données SQL, les range par mois et par jour, puis calcule les totaux.
+
+ca-calendrier-v2.jsp : Page affichée à l’utilisateur. Elle reçoit les paramètres, appelle CaCalendrier, puis construit les lignes et colonnes HTML.

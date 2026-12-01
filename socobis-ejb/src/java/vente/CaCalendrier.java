@@ -18,6 +18,7 @@ public class CaCalendrier {
     HashMap<String, Vector> reservations;
     int [] jours;
     HashMap<String,Double[]> total = new HashMap<>();
+    
 
 //new CaCalendrier("01/11/2026", "30/11/2026") → crée un calendrier pour novembre 2026.    
     public CaCalendrier(String dtMin,String dtMax) throws Exception {

@@ -229,6 +229,13 @@ export const dictionnaire = {
         detail: "Détail du Chiffre d'affaire journalier",
         modif: "du chiffre d'affaire journalier"
     },
+
+    "ca-calendrier-v3": {
+        default: "Chiffre d'affaire hebdomadaire",
+        detail: "Détail du Chiffre d'affaire hebdomadaire",
+        modif: "du chiffre d'affaire hebdomadaire"
+    },
+
     "export-vente-achat-caisse": {
         default: "Dépenses & Recettes & caisse",
         export: "Export dépenses, recettes et caisse",

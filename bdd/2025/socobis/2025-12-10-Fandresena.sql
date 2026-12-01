@@ -110,10 +110,10 @@ WHERE NOT EXISTS (
 CREATE OR REPLACE VIEW CA_HEBDOMADAIRE AS
 WITH agg AS (
     SELECT
-        TRUNC(daty) AS jour,
+        DATE_TRUNC('day', daty) AS jour,
         SUM(putotal) AS montant
     FROM vente_details_cpl_2_visee
-    GROUP BY TRUNC(daty)
+    GROUP BY DATE_TRUNC('day', daty)
 ),
  
 

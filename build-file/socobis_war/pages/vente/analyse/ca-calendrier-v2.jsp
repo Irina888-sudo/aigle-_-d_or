@@ -111,9 +111,10 @@
             dateEncours = aujourdHui.format(formatter);
         }
 
-        String debutEtFinDeSemaine[]=CalendarUtil.getDebutFinAnnee(dtJour,request.getParameter("moisDebut"),request.getParameter("anneeDebut"),request.getParameter("moisFin"),request.getParameter("anneeFin"));
+        String debutEtFinDePeriode[]=CalendarUtil.getDebutFinAnnee(dtJour,
+        request.getParameter("moisDebut"),request.getParameter("anneeDebut"),request.getParameter("moisFin"),request.getParameter("anneeFin"));
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
-        CaCalendrier eta=new CaCalendrier(debutEtFinDeSemaine[0],debutEtFinDeSemaine[1]);
+        CaCalendrier eta=new CaCalendrier(debutEtFinDePeriode[0],debutEtFinDePeriode[1]);
         String[] listeDate=eta.getListeMois();
         int [] listeJours=eta.getJours();
         HashMap<String,Double[]> total = eta.getTotal();
@@ -125,8 +126,8 @@
         if (queryString != null) {
             urlComplete += "?" + queryString;
         }
-        String lienPrecedent = UrlUtils.modifierParametreDansUrl(urlComplete,"d" ,CalendarUtil.castDateToFormat(debutEtFinDeSemaine[2],formatter,DateTimeFormatter.ofPattern("yyyy-MM-dd")));
-        String lienSuivant = UrlUtils.modifierParametreDansUrl(urlComplete,"d" ,CalendarUtil.castDateToFormat(debutEtFinDeSemaine[3],formatter,DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+        String lienPrecedent = UrlUtils.modifierParametreDansUrl(urlComplete,"d" ,CalendarUtil.castDateToFormat(debutEtFinDePeriode[2],formatter,DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+        String lienSuivant = UrlUtils.modifierParametreDansUrl(urlComplete,"d" ,CalendarUtil.castDateToFormat(debutEtFinDePeriode[3],formatter,DateTimeFormatter.ofPattern("yyyy-MM-dd")));
 
         String temp="";
         temp=temp+ "<div class=\"modal fade\" id=\"linkModal\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"linkModalLabel\" aria-hidden=\"true\">\r\n" +

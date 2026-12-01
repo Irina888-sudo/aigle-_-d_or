@@ -59,6 +59,17 @@ public class GrapheCaJournalier extends ClassMAPTable {
         return data;
     }
 
+
+    // ---------------------------------------------- SEMAINE-----------------
+
+
+    
+
+    // -------------------------------------------------------
+
+
+    
+
     // getters / setters
     public double getMontant() { return montant; }
     public void setMontant(double montant) { this.montant = montant; }
