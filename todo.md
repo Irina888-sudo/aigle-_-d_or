@@ -6,24 +6,24 @@ Suivre le chemin des données du CA journalier, de la base jusqu'à l'écran, pu
 
 ## 1. Partir de la page affichée
 
-- [ ] Lire `socobis-war/web/pages/vente/analyse/ca-calendrier-v2.jsp`.
+- [OKAY ] Lire `socobis-war/web/pages/vente/analyse/ca-calendrier-v2.jsp`.
 - [OKAY] Repérer les paramètres envoyés par le formulaire et les dates calculées.
-- [ ] Repérer où la page crée `CaCalendrier` et quelles méthodes elle appelle.
-- [ ] Repérer comment les données et les totaux sont placés dans le tableau HTML.
-- [ ] Résumer le trajet : paramètres → logique Java → données → affichage.
+- [OKAY ] Repérer où la page crée `CaCalendrier` et quelles méthodes elle appelle.
+- [ OKAY] Repérer comment les données et les totaux sont placés dans le tableau HTML.
+- [OKAY ] Résumer le trajet : paramètres → logique Java → données → affichage.
 
 ## 2. Suivre la logique Java appelée par cette page
 
-- [ ] Lire `socobis-ejb/src/java/vente/CaCalendrier.java`.
-- [ ] Comprendre, dans cet ordre :
+- OKAY[ ] Lire `socobis-ejb/src/java/vente/CaCalendrier.java`.
+- [OKAY ] Comprendre, dans cet ordre :
   - le constructeur et l'ordre des traitements ;
   - `setReservations()` : comment les données sont lues ;
   - `fusionParMois()` : comment elles sont rangées par mois puis par jour ;
   - `setTotal()` : comment les montants sont additionnés ;
   - `getReservationByTime()` et les accesseurs utilisés par la JSP.
-- [ ] Lire `socobis-ejb/src/java/vente/CaJourDetailPourCalendrier.java` pour identifier les champs de chaque ligne de donnée.
-- [ ] Lire `socobis-ejb/src/java/utils/CalendarUtil.java` pour comprendre la période et les dates.
-- [ ] Dessiner le rangement des données avec un petit exemple : mois → jour → montants.
+- [OKAY ] Lire `socobis-ejb/src/java/vente/CaJourDetailPourCalendrier.java` pour identifier les champs de chaque ligne de donnée.
+- [OKAY ] Lire `socobis-ejb/src/java/utils/CalendarUtil.java` pour comprendre la période et les dates.
+- [OKAY ] Dessiner le rangement des données avec un petit exemple : mois → jour → montants.
 
 ## 3. Vérifier la source dans PostgreSQL
 
