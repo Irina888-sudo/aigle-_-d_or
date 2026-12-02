@@ -1,0 +1,106 @@
+CA HEBDOMADAIRE — FICHIERS A CONSULTER
+======================================
+
+1. Page de l'onglet hebdomadaire
+   socobis-war/web/pages/vente/analyse/ca-calendrier-v3.jsp
+   Page principale : filtres de periode, creation du calendrier et tableau
+   avec les semaines en lignes et les mois en colonnes.
+
+2. Calcul et acces aux donnees du calendrier
+   socobis-ejb/src/java/vente/CaCalendrier.java
+   Charge les donnees de la periode, les organise par mois et calcule les
+   montants hebdomadaires a partir de semainemois. Expose les semaines,
+   les montants par mois/semaine et les totaux.
+
+3. Objet representant une ligne de la vue SQL
+   socobis-ejb/src/java/vente/CaJourDetailPourCalendrier.java
+   Mappe les champs de CA_JOUR_DETAILS_CA, notamment daty, semainemois et
+   montant. CaCalendrier utilise cet objet pour constituer les totaux.
+
+4. Conversion des filtres en dates
+   socobis-ejb/src/java/utils/CalendarUtil.java
+   Convertit les mois et annees choisis dans la page en dates de debut et de
+   fin pour le chargement du calendrier.
+
+5. Definition SQL de la source des chiffres
+   Oracle — consulter la definition correspondant au script effectivement
+   deploye :
+   - bdd/2025/socobis/2025-12-10-Fandresena.sql
+   - bdd/2025/socobis/achat/2025-12-23_Bruel-2.sql
+   PostgreSQL :
+   - bdd/postgres/2026/2026-10/2026-10-20/2026-10-20-15_00-aigledor0110-migration-vues-postgres.sql
+
+   Ces scripts definissent CA_JOUR_DETAILS_CA et permettent de verifier
+   comment semainemois est calcule. Consulter le script correspondant a la
+   base utilisee; ne pas appliquer plusieurs variantes sans verification.
+
+6. Declaration du menu
+   bdd/2025/socobis/achat/2025-12-23_Bruel.sql
+   Declare le menu « CA hebdomadaire » (MNDN00000001148).
+   bdd/2026-04/2026-04-21.sql
+   Met a jour son lien vers vente/analyse/ca-calendrier-v3.jsp.
+
+7. Page journaliere a preserver et utiliser comme reference
+   socobis-war/web/pages/vente/analyse/ca-calendrier-v2.jsp
+   Sert a verifier le comportement existant du CA journalier. Les donnees et
+   methodes hebdomadaires doivent rester distinctes afin de ne pas casser
+   cet onglet.
+
+
+PROCESSUS DU CA HEBDOMADAIRE
+============================
+
+Filtres mois/annee dans ca-calendrier-v3.jsp
+                |
+                v
+CalendarUtil.getDebutFinAnnee(...)
+Convertit la periode selectionnee en dates de debut et de fin
+                |
+                v
+new CaCalendrier(dateDebut, dateFin)
+                |
+                +--> CaJourDetailPourCalendrier represente la vue SQL
+                |    CA_JOUR_DETAILS_CA
+                |
+                +--> CaCalendrier charge les lignes de la periode
+                     et les organise par mois puis par jour
+                                |
+                                v
+                     calculerCaHebdomadaire()
+                     Pour chaque ligne :
+                     - identifier le mois et son annee
+                     - lire semainemois et montant
+                     - additionner le montant dans le groupe
+                       (mois, semainemois)
+                     - conserver les semaines dans l'ordre
+                                |
+                                v
+                     Getters de CaCalendrier
+                     - getListeMois()
+                     - getListeSemaines()
+                     - getMontantHebdomadaire(mois, semaine)
+                     - getTotalHebdomadaire(mois)
+                                |
+                                v
+                     ca-calendrier-v3.jsp affiche le tableau :
+                     lignes = semaines du mois
+                     colonnes = mois et annee
+                     cellules = CA total du mois et de la semaine
+
+
+REGLES DE CONCEPTION ET DE VERIFICATION
+=======================================
+
+- Le regroupement utilise semainemois fourni par la vue SQL. Il s'agit du
+  numero de semaine a l'interieur du mois, et pas necessairement d'une semaine
+  ISO du lundi au dimanche.
+- Le mois doit etre associe a son annee pour eviter de fusionner, par exemple,
+  janvier de deux annees differentes.
+- Une combinaison mois/semaine sans vente doit afficher zero ou un tiret.
+- Pour chaque mois et semaine, le montant affiche doit etre egal a la somme
+  des montants journaliers du meme mois et de la meme semainemois.
+- La somme des semaines d'un mois doit correspondre au total journalier du
+  meme mois.
+- Verifier une periode couvrant plusieurs mois et une semaine sans vente.
+- Ne pas modifier le calcul journalier ni ca-calendrier-v2.jsp pour ajouter
+  l'agregation hebdomadaire.

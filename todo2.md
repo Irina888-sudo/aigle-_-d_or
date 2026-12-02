@@ -264,3 +264,7 @@ getListeSemaines() et getMontantHebdomadaire(mois, semaine)
 ca-calendrier-v3.jsp
   affiche les semaines en lignes et les mois en colonnes
 ```
+
+
+Lister moi tous les pages que j'en ai besoin pour concevoir cette cahebdomadaire. 
+Et reformuler moi le process dans un schema.txt

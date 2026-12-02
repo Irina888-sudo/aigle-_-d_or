@@ -5,7 +5,7 @@ UPDATE UTILISATEUR SET LOGINUSER = 'Rakoto', PWDUSER = 'paop', NOMUSER = 'Rakoto
 INSERT INTO MENUDYNAMIQUE (ID, LIBELLE, ICONE, HREF, RANG, NIVEAU, ID_PERE) VALUES ('MNDN00000001147', 'CA journalier', 'bar_chart', 'module.jsp?but=vente/ca/ca-calendrier-v2.jsp', 6, 3, 'MNDN000000010');
 INSERT INTO MENUDYNAMIQUE (ID, LIBELLE, ICONE, HREF, RANG, NIVEAU, ID_PERE) VALUES ('MNDN00000001145', 'CA annuel', 'bar_chart', 'module.jsp?but=vente/ca/graphe-ca-annuel.jsp', 4, 3, 'MNDN000000010');
 INSERT INTO MENUDYNAMIQUE (ID, LIBELLE, ICONE, HREF, RANG, NIVEAU, ID_PERE) VALUES ('MNDN00000001146', 'CA mensuel', 'bar_chart', 'module.jsp?but=vente/ca/camensuel.jsp', 5, 3, 'MNDN000000010');
-INSERT INTO MENUDYNAMIQUE (ID, LIBELLE, ICONE, HREF, RANG, NIVEAU, ID_PERE) VALUES ('MNDN00000001148', 'CA hebdomadaire', 'bar_chart', 'module.jsp?but=vente/analyse/ca-calendrier-v3.jsp', 2, 3, 'MNDN000000010');
+INSERT INTO MENUDYNAMIQUE (ID, LIBELLE, ICONE, HREF, RANG, NIVEAU, ID_PERE) VALUES ('MNDN00000001148', 'CA hebdomadaire', 'bar_chart', 'module.jsp?but=vente/analyse/ca-calendrier-v3.jsp', 2 , 3, 'MNDN000000010');
 INSERT INTO MENUDYNAMIQUE (ID, LIBELLE, ICONE, HREF, RANG, NIVEAU, ID_PERE) VALUES ('MNDN0000000111', 'Chiffre d''affaire', 'bar_chart', 'module.jsp?but=vente/vente-analyse.jsp', 1, 3, 'MNDN000000010');
 INSERT INTO MENUDYNAMIQUE (ID, LIBELLE, ICONE, HREF, RANG, NIVEAU, ID_PERE) VALUES ('MNDN0000000112', 'Par clients', 'bar_chart', 'module.jsp?but=vente/vente-analyse-client.jsp', 3, 3, 'MNDN000000010');
 INSERT INTO MENUDYNAMIQUE (ID, LIBELLE, ICONE, HREF, RANG, NIVEAU, ID_PERE) VALUES ('MNDN0000000114701', 'Analyse des ventes par magasin', 'bar_chart', 'module.jsp?but=vente/vente-analyse.jsp&grouper=idMagasinLib', 7, 3, 'MNDN000000010');
