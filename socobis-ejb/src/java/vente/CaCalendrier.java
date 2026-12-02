@@ -18,6 +18,8 @@ public class CaCalendrier {
     HashMap<String, Vector> reservations;
     int [] jours;
     HashMap<String,Double[]> total = new HashMap<>();
+    private int[] listeSemaines = new int[0];
+    private final Map<String, Map<Integer, Double>> caHebdoParMois = new LinkedHashMap<>();
     
 
 //new CaCalendrier("01/11/2026", "30/11/2026") → crée un calendrier pour novembre 2026.    
@@ -32,6 +34,7 @@ public class CaCalendrier {
             this.setListeDate(dtMin,dtMax);
             this.setReservations(dtMin,dtMax,c);
             this.setCaMensuels();
+            this.calculerCaHebdomadaire();
             this.setTotal();
         }
         catch (Exception e) {
@@ -84,6 +87,8 @@ public class CaCalendrier {
         return caMensuels;
     }
 
+   
+
     public void setCaMensuels(HashMap<String, Map<String, List<CaJourDetailPourCalendrier>>> caMensuels) {
         this.caMensuels = caMensuels;
     }
@@ -100,6 +105,8 @@ public class CaCalendrier {
             }
         }
     }
+
+    
 
 //Du 15/11/2026 au 10/01/2027 → ["novembre 2026", "décembre 2026", "janvier 2027"].
     private String[] genererTousLesMois() {
@@ -124,6 +131,107 @@ public class CaCalendrier {
         }
         
         return moisMap.keySet().toArray(new String[]{});
+    }
+    // -------------------------------------------- SEMAINE -----------------
+
+    /**
+     * Retourne les numéros de semaine présents dans la période, triés dans l'ordre.
+     */
+    public int[] getListeSemaines() {
+        return listeSemaines.clone();
+    }
+
+    /**
+     * Regroupe les montants journaliers par mois et par semaine du mois.
+     * Les données journalières restent intactes pour l'onglet CA journalier.
+     */
+    private void calculerCaHebdomadaire() {
+        caHebdoParMois.clear();
+        Set<Integer> semainesTriees = new TreeSet<>();
+
+        // Créer une entrée pour chaque mois de la période, même sans montant.
+        for (String mois : listeMois) {
+            Map<Integer, Double> montantsParSemaine = new TreeMap<>();
+            caHebdoParMois.put(mois, montantsParSemaine);
+
+            Map<String, List<CaJourDetailPourCalendrier>> joursDuMois = caMensuels.get(mois);
+            if (joursDuMois == null) {
+                continue;
+            }
+
+            // Chaque liste contient les détails d'un jour. Additionner chaque
+            // montant dans la semaine à laquelle ce jour appartient.
+            for (List<CaJourDetailPourCalendrier> detailsDuJour : joursDuMois.values()) {
+                if (detailsDuJour == null) {
+                    continue;
+                }
+
+                for (CaJourDetailPourCalendrier detail : detailsDuJour) {
+                    if (detail == null) {
+                        continue;
+                    }
+
+                    int numeroSemaine = detail.getSemainemois();
+                    if (numeroSemaine <= 0) {
+                        continue;
+                    }
+
+                    semainesTriees.add(numeroSemaine);
+                    double montantActuel = montantsParSemaine.containsKey(numeroSemaine)
+                            ? montantsParSemaine.get(numeroSemaine)
+                            : 0.0;
+                    montantsParSemaine.put(numeroSemaine, montantActuel + detail.getMontant());
+                }
+            }
+        }
+
+        // Garder les mêmes lignes pour tous les mois. Lorsqu'un mois n'a pas
+        // cette semaine, son montant reste à zéro.
+        for (Map<Integer, Double> montantsParSemaine : caHebdoParMois.values()) {
+            for (Integer numeroSemaine : semainesTriees) {
+                if (!montantsParSemaine.containsKey(numeroSemaine)) {
+                    montantsParSemaine.put(numeroSemaine, 0.0);
+                }
+            }
+        }
+
+        listeSemaines = new int[semainesTriees.size()];
+        int index = 0;
+        for (Integer numeroSemaine : semainesTriees) {
+            listeSemaines[index++] = numeroSemaine;
+        }
+    }
+
+    /**
+     * Retourne le CA total d'un mois pour une semaine donnée.
+     * Retourne zéro si ce mois ne contient pas cette semaine.
+     */
+    public double getMontantHebdomadaire(String mois, int numeroSemaine) {
+        Map<Integer, Double> montantsParSemaine = caHebdoParMois.get(mois);
+        if (montantsParSemaine == null) {
+            return 0.0;
+        }
+
+        Double montant = montantsParSemaine.get(numeroSemaine);
+        return montant == null ? 0.0 : montant;
+    }
+
+    /**
+     * Retourne la somme de toutes les semaines d'un mois.
+     */
+    public double getTotalHebdomadaire(String mois) {
+        Map<Integer, Double> montantsParSemaine = caHebdoParMois.get(mois);
+        if (montantsParSemaine == null) {
+            return 0.0;
+        }
+
+        double totalMois = 0.0;
+        for (Double montant : montantsParSemaine.values()) {
+            if (montant != null) {
+                totalMois += montant;
+            }
+        }
+        return totalMois;
     }
 
 //Données du 01/11 et 02/11 → groupe Novembre.    
@@ -198,4 +306,5 @@ public class CaCalendrier {
         System.out.println(res.size());
         return res.toArray(new CaJourDetailPourCalendrier[]{});
     }
+
 }

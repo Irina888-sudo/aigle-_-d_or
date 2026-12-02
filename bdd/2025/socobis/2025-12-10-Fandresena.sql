@@ -174,16 +174,29 @@ CREATE OR REPLACE VIEW V_JOURS_2016_NOW AS
 SELECT
     d AS DATY,
     EXTRACT(DAY FROM d) AS JOUR,
-    CEIL((TO_CHAR(d, 'DD') + TO_CHAR(TRUNC(d, 'MM'), 'D') - 1) / 7) as semainemois,
+
+    CEIL(
+        (
+            EXTRACT(DAY FROM d)
+            + EXTRACT(DOW FROM DATE_TRUNC('MONTH', d) + INTERVAL '0 day')
+            - 1
+        ) / 7.0
+    ) AS SEMAINEMOIS,
+
     EXTRACT(MONTH FROM d) AS MOIS,
     EXTRACT(YEAR FROM d) AS ANNEE,
-    TO_CHAR(d, 'D') as numerojoursemaine,
-    TO_CHAR(d, 'Day', 'NLS_DATE_LANGUAGE=FRENCH') AS JOURLIB
-FROM (
-         SELECT TO_DATE('2016-12-01', 'YYYY-MM-DD') + LEVEL - 1 AS d
-         FROM dual
-             CONNECT BY LEVEL <= LAST_DAY(SYSDATE) - TO_DATE('2016-12-01', 'YYYY-MM-DD') + 1
-     );
+
+    EXTRACT(ISODOW FROM d) AS NUMEROJOURSEMAINE,
+
+    TO_CHAR(d, 'TMDay') AS JOURLIB
+
+FROM GENERATE_SERIES(
+    DATE '2016-12-01',
+    (DATE_TRUNC('MONTH', CURRENT_DATE) + INTERVAL '1 month - 1 day')::DATE,
+    INTERVAL '1 day'
+) AS jours(d);
+
+
 CREATE OR REPLACE VIEW VENTECPLJOUR AS
 select v.daty,sum(v.MONTANTTTC) as montant from VENTE_CPL v
 group by v.daty;

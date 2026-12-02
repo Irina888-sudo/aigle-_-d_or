@@ -103,3 +103,11 @@ CalendarUtil.java : Calcule la période demandée avec les mois et années du fo
 CaCalendrier.java : Classe principale du calendrier. Elle demande les données SQL, les range par mois et par jour, puis calcule les totaux.
 
 ca-calendrier-v2.jsp : Page affichée à l’utilisateur. Elle reçoit les paramètres, appelle CaCalendrier, puis construit les lignes et colonnes HTML.
+
+
+
+CaCalendrier.java
+calculerCaHebdomadaire() : additionne les montants des jours par mois + numéro semainemois. Il ne modifie pas les données journalières.
+getListeSemaines() : retourne les numéros de semaine triés.
+getMontantHebdomadaire(mois, semaine) : retourne le CA d’une semaine dans un mois.
+getTotalHebdomadaire(mois) : retourne le total des semaines d’un mois.

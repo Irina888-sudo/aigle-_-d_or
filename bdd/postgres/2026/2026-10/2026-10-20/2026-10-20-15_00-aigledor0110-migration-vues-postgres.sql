@@ -20604,6 +20604,8 @@ LEFT JOIN public.joursemaine AS js
   ON js.numsemaine = vj2n.semainemois
   AND js.numjour = CAST(vj2n.numerojoursemaine AS DECIMAL);
 
+-- FIN DE LA VUE CA_JOUR_DETAILS_CA
+
 -- Niveau 2 - vue 13 / 100 : CNAPS_T1
 -- Dependances nouvelles : PAIE_EDITION_CNAPS.
 CREATE VIEW public.cnaps_t1 (
