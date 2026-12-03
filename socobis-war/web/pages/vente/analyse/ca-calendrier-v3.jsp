@@ -102,7 +102,7 @@
 <div class="content-wrapper ca-hebdo-page">
     <section class="content-header">
         <h1>Tableau du CA hebdomadaire</h1>
-        <p>Montants en Ariary (Ar), regroupés par semaine à l'intérieur de chaque mois.</p>
+        
     </section>
     <div style="width: 100%;display: flex;justify-content: space-between;align-items: end">
         <form class="col-md-6 col-xs-12 nopadding" action="<%=lien%>?but=<%= bute %>" method="Get" style="border-radius: 8px;display: flex;align-items: end;">
@@ -123,7 +123,7 @@
                 </span>
             </div>
             <div class="form-input col-md-4 col-xs-12">
-                <label class="input-label">Mois & Ann&eacute;e Fin</label>
+                <label class="input-label">Mois & Anne Fin</label>
                 <span style="display: flex;gap: 2px">
                     <select class="form-control" name="moisFin">
                         <% for (int i = 0; i < mois.length; i++) {

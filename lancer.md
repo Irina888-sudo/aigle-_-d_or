@@ -17,6 +17,7 @@ $env:JAVA_HOME = "D:\don't touch\jdk1.8.0_441"
 $env:ANT_HOME = "D:\don't touch\apache-ant-1.10.14-bin\apache-ant-1.10.14"
 $env:Path = "$env:JAVA_HOME\bin;$env:ANT_HOME\bin;$env:Path"
 
+
 java -version
 javac -version
 ant -version
