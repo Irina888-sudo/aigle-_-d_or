@@ -268,3 +268,11 @@ ca-calendrier-v3.jsp
 
 Lister moi tous les pages que j'en ai besoin pour concevoir cette cahebdomadaire. 
 Et reformuler moi le process dans un schema.txt
+
+
+
+
+
+
+
+

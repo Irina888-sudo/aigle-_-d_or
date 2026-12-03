@@ -547,6 +547,8 @@ public class Vente extends FactureCF {
 	 this.estPrevu = estPrevu;
     }
 
+    public getVente
+
     
     
     

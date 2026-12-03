@@ -102,7 +102,7 @@
 <div class="content-wrapper ca-hebdo-page">
     <section class="content-header">
         <h1>Tableau du CA hebdomadaire</h1>
-        
+        <p>Le nombre de ventes est indiqu&eacute; entre parenth&egrave;ses.</p>
     </section>
     <div style="width: 100%;display: flex;justify-content: space-between;align-items: end">
         <form class="col-md-6 col-xs-12 nopadding" action="<%=lien%>?but=<%= bute %>" method="Get" style="border-radius: 8px;display: flex;align-items: end;">
@@ -164,16 +164,19 @@
             <% } else {
                 for (int numeroSemaine : listeSemaines) {
                     double totalSemaine = 0.0;
+                    int totalVentesSemaine = 0;
             %>
                 <tr>
                     <th scope="row" class="semaine-col">Semaine <%= numeroSemaine %></th>
                     <% for (String moisAffiche : listeMois) {
                         double montant = eta.getMontantHebdomadaire(moisAffiche, numeroSemaine);
+                        int nombreVentes = eta.getNombreVentesHebdomadaire(moisAffiche, numeroSemaine);
                         totalSemaine += montant;
+                        totalVentesSemaine += nombreVentes;
                     %>
-                    <td class="montant"><%= montant == 0.0 ? "-" : String.format("%,.2f", montant) %></td>
+                    <td class="montant"><%= montant == 0.0 ? "-" : String.format("%,.2f", montant) %> (<%= nombreVentes %>)</td>
                     <% } %>
-                    <td class="montant"><%= totalSemaine == 0.0 ? "-" : String.format("%,.2f", totalSemaine) %></td>
+                    <td class="montant"><%= totalSemaine == 0.0 ? "-" : String.format("%,.2f", totalSemaine) %> (<%= totalVentesSemaine %>)</td>
                 </tr>
             <%  }
                } %>

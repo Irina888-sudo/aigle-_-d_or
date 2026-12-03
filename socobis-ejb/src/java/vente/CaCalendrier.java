@@ -4,6 +4,8 @@ import bean.CGenUtil;
 import utilitaire.UtilDB;
 import utilitaire.Utilitaire;
 
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.Connection;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -20,6 +22,7 @@ public class CaCalendrier {
     HashMap<String,Double[]> total = new HashMap<>();
     private int[] listeSemaines = new int[0];
     private final Map<String, Map<Integer, Double>> caHebdoParMois = new LinkedHashMap<>();
+    private final Map<String, Map<Integer, Integer>> nombreVentesHebdoParMois = new LinkedHashMap<>();
     
 
 //new CaCalendrier("01/11/2026", "30/11/2026") → crée un calendrier pour novembre 2026.    
@@ -35,6 +38,7 @@ public class CaCalendrier {
             this.setReservations(dtMin,dtMax,c);
             this.setCaMensuels();
             this.calculerCaHebdomadaire();
+            this.calculerNombreVentesHebdomadaire(dtMin, dtMax, c);
             this.setTotal();
         }
         catch (Exception e) {
@@ -202,6 +206,52 @@ public class CaCalendrier {
         }
     }
 
+    private void calculerNombreVentesHebdomadaire(String dtMin, String dtMax, Connection c) throws Exception {
+        nombreVentesHebdoParMois.clear();
+        Map<java.sql.Date, Integer> ventesParDate = new HashMap<>();
+        LocalDate debut = LocalDate.parse(dtMin, DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.FRANCE));
+        LocalDate fin = LocalDate.parse(dtMax, DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.FRANCE)).plusDays(1);
+        String sql = "SELECT DATY, COUNT(DISTINCT ID) AS NOMBRE FROM VENTE_CPL "
+                + "WHERE DATY >= ? AND DATY < ? GROUP BY DATY";
+
+        try (PreparedStatement statement = c.prepareStatement(sql)) {
+            statement.setDate(1, java.sql.Date.valueOf(debut));
+            statement.setDate(2, java.sql.Date.valueOf(fin));
+            try (ResultSet result = statement.executeQuery()) {
+                while (result.next()) {
+                    ventesParDate.put(result.getDate("DATY"), result.getInt("NOMBRE"));
+                }
+            }
+        }
+
+        Set<java.sql.Date> datesTraitees = new HashSet<>();
+        for (Map.Entry<String, Map<String, List<CaJourDetailPourCalendrier>>> moisEntry : caMensuels.entrySet()) {
+            Map<Integer, Integer> ventesParSemaine = new TreeMap<>();
+            nombreVentesHebdoParMois.put(moisEntry.getKey(), ventesParSemaine);
+
+            for (List<CaJourDetailPourCalendrier> detailsDuJour : moisEntry.getValue().values()) {
+                if (detailsDuJour == null) {
+                    continue;
+                }
+
+                for (CaJourDetailPourCalendrier detail : detailsDuJour) {
+                    if (detail == null || detail.getDaty() == null || !datesTraitees.add(detail.getDaty())) {
+                        continue;
+                    }
+
+                    int nombreVentes = ventesParDate.containsKey(detail.getDaty())
+                            ? ventesParDate.get(detail.getDaty())
+                            : 0;
+                    int numeroSemaine = detail.getSemainemois();
+                    int totalSemaine = ventesParSemaine.containsKey(numeroSemaine)
+                            ? ventesParSemaine.get(numeroSemaine)
+                            : 0;
+                    ventesParSemaine.put(numeroSemaine, totalSemaine + nombreVentes);
+                }
+            }
+        }
+    }
+
     /**
      * Retourne le CA total d'un mois pour une semaine donnée.
      * Retourne zéro si ce mois ne contient pas cette semaine.
@@ -214,6 +264,16 @@ public class CaCalendrier {
 
         Double montant = montantsParSemaine.get(numeroSemaine);
         return montant == null ? 0.0 : montant;
+    }
+
+    public int getNombreVentesHebdomadaire(String mois, int numeroSemaine) {
+        Map<Integer, Integer> ventesParSemaine = nombreVentesHebdoParMois.get(mois);
+        if (ventesParSemaine == null) {
+            return 0;
+        }
+
+        Integer nombreVentes = ventesParSemaine.get(numeroSemaine);
+        return nombreVentes == null ? 0 : nombreVentes;
     }
 
     /**
@@ -306,5 +366,9 @@ public class CaCalendrier {
         System.out.println(res.size());
         return res.toArray(new CaJourDetailPourCalendrier[]{});
     }
+
+   
+
+
 
 }

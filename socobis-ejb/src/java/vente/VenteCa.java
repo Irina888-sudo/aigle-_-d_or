@@ -50,4 +50,6 @@ public class VenteCa extends VenteLib{
     public void setHeurevente(String heurevente) {
         this.heurevente = heurevente;
     }
+
+    
 }

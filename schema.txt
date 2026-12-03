@@ -79,6 +79,7 @@ new CaCalendrier(dateDebut, dateFin)
                      - getListeMois()
                      - getListeSemaines()
                      - getMontantHebdomadaire(mois, semaine)
+                     - getNombreVentesHebdomadaire(mois, semaine)
                      - getTotalHebdomadaire(mois)
                                 |
                                 v
@@ -86,6 +87,7 @@ new CaCalendrier(dateDebut, dateFin)
                      lignes = semaines du mois
                      colonnes = mois et annee
                      cellules = CA total du mois et de la semaine
+                     nombre de ventes correspondant entre parentheses
 
 
 REGLES DE CONCEPTION ET DE VERIFICATION
