@@ -276,7 +276,7 @@ FROM FACTUREFOURNISSEUR f
          LEFT JOIN mouvementcaisseGroupeFacture mv ON f.id=mv.IDORIGINE
          LEFT JOIN prevision prev ON prev.idfacture=f.id
 left join type_facture tf on tf.id = f.IDTYPEFACTURE
-/
+
 
 create or replace view FACTUREFOURNISSEURCPL_NON_LIER as
 SELECT
@@ -311,6 +311,6 @@ SELECT
 FROM FACTUREFOURNISSEURCPL f
 LEFT JOIN liaisonfacturefournisseurs l ON
 	l.id2 = f.id
-/
+
 
 
