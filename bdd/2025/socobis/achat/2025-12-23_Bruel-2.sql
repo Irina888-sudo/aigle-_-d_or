@@ -145,8 +145,10 @@ FROM (
          FROM dual
              CONNECT BY LEVEL <= LAST_DAY(SYSDATE) - TO_DATE('2016-12-01', 'YYYY-MM-DD') + 1
      );
-CREATE OR REPLACE VIEW VENTECPLJOUR AS
-select v.daty,sum(v.MONTANTTTC) as montant from VENTE_CPL v
+
+create or replace view VENTECPLJOUR as
+select v.daty, sum(v.MONTANTTTC) as montant, COUNT(DISTINCT v.id) as nbvente
+from VENTE_CPL v
 group by v.daty;
 
 CREATE TABLE JOURSEMAINE
@@ -165,20 +167,20 @@ CREATE TABLE JOURSEMAINE
   PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
   TABLESPACE "USERS" ;
 
-CREATE OR REPLACE FORCE VIEW CA_JOUR_DETAILS_CA AS
+CREATE OR REPLACE VIEW CA_JOUR_DETAILS_CA AS
 select vj2n.DATY,
        vj2n.JOUR,
        vj2n.semainemois,
        vj2n.MOIS,
        vj2n.ANNEE,
        vj2n.JOURLIB,
-       cast(nvl(cj.MONTANT, 0) as number(38, 2)) as montant,
+       cast(coalesce(cj.MONTANT, 0) as numeric(38, 2)) as montant,
        js.id as idjoursemaine,
-       vj2n.numerojoursemaine
+       vj2n.numerojoursemaine,
+       cast(coalesce(cj.nbvente, 0) as numeric(38, 0)) as nbvente
 from V_JOURS_2016_now vj2n
          left join Ventecpljour cj on cj.DATY = vj2n.DATY
          left join joursemaine js on js.numsemaine = vj2n.semainemois and js.numjour = vj2n.numerojoursemaine;
-
 
 -- SOCOBISPROD.VENTE_CPL_ANALYSE source
 

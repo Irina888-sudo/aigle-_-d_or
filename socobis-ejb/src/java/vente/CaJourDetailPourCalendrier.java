@@ -9,6 +9,7 @@ public class CaJourDetailPourCalendrier extends ClassMAPTable {
     int jour,semainemois,mois,annee;
     String jourLib;
     double montant;
+    int nbvente;
     String idjoursemaine;
     int numerojoursemaine;
 
@@ -20,6 +21,9 @@ public class CaJourDetailPourCalendrier extends ClassMAPTable {
     public String getTuppleID() {
         return "";
     }
+
+    public int getNbvente() { return nbvente; }
+    public void setNbvente(int nbvente) { this.nbvente = nbvente; }
 
     @Override
     public String getAttributIDName() {
