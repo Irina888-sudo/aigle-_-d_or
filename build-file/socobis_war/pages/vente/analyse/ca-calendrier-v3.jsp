@@ -102,7 +102,7 @@
 <div class="content-wrapper ca-hebdo-page">
     <section class="content-header">
         <h1>Tableau du CA hebdomadaire</h1>
-        <p>Montants en Ariary (Ar), regroupés par semaine à l'intérieur de chaque mois.</p>
+        
     </section>
     <div style="width: 100%;display: flex;justify-content: space-between;align-items: end">
         <form class="col-md-6 col-xs-12 nopadding" action="<%=lien%>?but=<%= bute %>" method="Get" style="border-radius: 8px;display: flex;align-items: end;">
@@ -123,7 +123,7 @@
                 </span>
             </div>
             <div class="form-input col-md-4 col-xs-12">
-                <label class="input-label">Mois & Ann&eacute;e Fin</label>
+                <label class="input-label">Mois & Anne Fin</label>
                 <span style="display: flex;gap: 2px">
                     <select class="form-control" name="moisFin">
                         <% for (int i = 0; i < mois.length; i++) {
@@ -190,6 +190,57 @@
                 <td class="montant"><%= totalMois == 0.0 ? "-" : String.format("%,.2f", totalMois) %></td>
                 <% } %>
                 <td class="montant"><%= totalPeriode == 0.0 ? "-" : String.format("%,.2f", totalPeriode) %></td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <h3 style="margin: 20px 0 8px 0;">Nombre de ventes par semaine</h3>
+    <div class="table-container">
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+                <th class="semaine-col">Semaine du mois</th>
+                <% for (String moisAffiche : listeMois) { %>
+                <th><%= moisAffiche.toUpperCase() %></th>
+                <% } %>
+                <th>Total p&eacute;riode</th>
+            </tr>
+            </thead>
+            <tbody>
+            <% if (listeSemaines.length == 0) { %>
+                <tr>
+                    <td colspan="<%= listeMois.length + 2 %>">Aucune semaine disponible pour cette p&eacute;riode.</td>
+                </tr>
+            <% } else {
+                for (int numeroSemaine : listeSemaines) {
+                    int totalSemaineNb = 0;
+            %>
+                <tr>
+                    <th scope="row" class="semaine-col">Semaine <%= numeroSemaine %></th>
+                    <% for (String moisAffiche : listeMois) {
+                        int nb = eta.getNbVenteHebdomadaire(moisAffiche, numeroSemaine);
+                        totalSemaineNb += nb;
+                    %>
+                    <td class="montant"><%= nb == 0 ? "-" : String.valueOf(nb) %></td>
+                    <% } %>
+                    <td class="montant"><%= totalSemaineNb == 0 ? "-" : String.valueOf(totalSemaineNb) %></td>
+                </tr>
+            <%  }
+               } %>
+            </tbody>
+            <tfoot>
+            <tr>
+                <th class="semaine-col">TOTAL DU MOIS</th>
+                <%
+                    int totalPeriodeNb = 0;
+                    for (String moisAffiche : listeMois) {
+                        int totalMoisNb = eta.getTotalNbVenteHebdomadaire(moisAffiche);
+                        totalPeriodeNb += totalMoisNb;
+                %>
+                <td class="montant"><%= totalMoisNb == 0 ? "-" : String.valueOf(totalMoisNb) %></td>
+                <% } %>
+                <td class="montant"><%= totalPeriodeNb == 0 ? "-" : String.valueOf(totalPeriodeNb) %></td>
             </tr>
             </tfoot>
         </table>

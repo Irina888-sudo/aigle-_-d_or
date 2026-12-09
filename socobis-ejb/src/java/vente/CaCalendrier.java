@@ -20,6 +20,8 @@ public class CaCalendrier {
     HashMap<String,Double[]> total = new HashMap<>();
     private int[] listeSemaines = new int[0];
     private final Map<String, Map<Integer, Double>> caHebdoParMois = new LinkedHashMap<>();
+    // Nombre de ventes par mois puis par semaine du mois
+    private final Map<String, Map<Integer, Integer>> nbVenteHebdoParMois = new LinkedHashMap<>();
     
 
 //new CaCalendrier("01/11/2026", "30/11/2026") → crée un calendrier pour novembre 2026.    
@@ -147,12 +149,15 @@ public class CaCalendrier {
      */
     private void calculerCaHebdomadaire() {
         caHebdoParMois.clear();
+        nbVenteHebdoParMois.clear();
         Set<Integer> semainesTriees = new TreeSet<>();
 
         // Créer une entrée pour chaque mois de la période, même sans montant.
         for (String mois : listeMois) {
             Map<Integer, Double> montantsParSemaine = new TreeMap<>();
             caHebdoParMois.put(mois, montantsParSemaine);
+            Map<Integer, Integer> nbVentesParSemaine = new TreeMap<>();
+            nbVenteHebdoParMois.put(mois, nbVentesParSemaine);
 
             Map<String, List<CaJourDetailPourCalendrier>> joursDuMois = caMensuels.get(mois);
             if (joursDuMois == null) {
@@ -181,6 +186,11 @@ public class CaCalendrier {
                             ? montantsParSemaine.get(numeroSemaine)
                             : 0.0;
                     montantsParSemaine.put(numeroSemaine, montantActuel + detail.getMontant());
+
+                    int nbActuel = nbVentesParSemaine.containsKey(numeroSemaine)
+                            ? nbVentesParSemaine.get(numeroSemaine)
+                            : 0;
+                    nbVentesParSemaine.put(numeroSemaine, nbActuel + detail.getNbvente());
                 }
             }
         }
@@ -195,77 +205,11 @@ public class CaCalendrier {
             }
         }
 
-        listeSemaines = new int[semainesTriees.size()];
-        int index = 0;
-        for (Integer numeroSemaine : semainesTriees) {
-            listeSemaines[index++] = numeroSemaine;
-        }
-    }
-
-
-    public double  NbVenteHebdomadaire() {
- 
-        caHebdoParMois.clear();
-        Set<Integer> semainesTriees = new TreeSet<>();
-
-        // Créer une entrée pour chaque mois de la période, même sans montant.
-        for (String mois : listeMois) {
-            Map<Integer, Double> montantsParSemaine = new TreeMap<>();
-            caHebdoParMois.put(mois, montantsParSemaine);
-
-            Map<String, List<CaJourDetailPourCalendrier>> joursDuMois = caMensuels.get(mois);
-            if (joursDuMois == null) {
-                continue;
-            }
-
-            // Chaque liste contient les détails d'un jour. Additionner chaque
-            // montant dans la semaine à laquelle ce jour appartient.
-            for (List<CaJourDetailPourCalendrier> detailsDuJour : joursDuMois.values()) {
-                if (detailsDuJour == null) {
-                    continue;
-                }
-
-                for (CaJourDetailPourCalendrier detail : detailsDuJour) {
-                    if (detail == null) {
-                        continue;
-                    }
-
-                    int numeroSemaine = detail.getSemainemois();
-                    if (numeroSemaine <= 0) {
-                        continue;
-                    }
-
-                    semainesTriees.add(numeroSemaine);
-                    double montantActuel = montantsParSemaine.containsKey(numeroSemaine)
-                            ? montantsParSemaine.get(numeroSemaine)
-                            : 0.0;
-                    montantsParSemaine.put(numeroSemaine, montantActuel + detail.getMontant());
-                    montantsParSemaine.put(numeroSemaine, montantActuel + detail.getNbvente());
-                }
-            }
-        }
-
-        public double getTotalNbVenteHebdomadaire() {
-         Map<Integer, Double> montantsParSemaine = caHebdoParMois.get(mois);
-        if (montantsParSemaine == null) {
-            return 0.0;
-        }
-
-        double totalMois = 0.0;
-        for (Double montant : montantsParSemaine.values()) {
-            if (montant != null) {
-                totalMois += montant;
-            }
-        }
-        return totalMois;
-        }
-
-        // Garder les mêmes lignes pour tous les mois. Lorsqu'un mois n'a pas
-        // cette semaine, son montant reste à zéro.
-        for (Map<Integer, Double> montantsParSemaine : caHebdoParMois.values()) {
+        // Même chose pour le nombre de ventes : une semaine absente vaut zéro.
+        for (Map<Integer, Integer> nbVentesParSemaine : nbVenteHebdoParMois.values()) {
             for (Integer numeroSemaine : semainesTriees) {
-                if (!montantsParSemaine.containsKey(numeroSemaine)) {
-                    montantsParSemaine.put(numeroSemaine, 0.0);
+                if (!nbVentesParSemaine.containsKey(numeroSemaine)) {
+                    nbVentesParSemaine.put(numeroSemaine, 0);
                 }
             }
         }
@@ -276,8 +220,6 @@ public class CaCalendrier {
             listeSemaines[index++] = numeroSemaine;
         }
     }
-}
-    
 
     /**
      * Retourne le CA total d'un mois pour une semaine donnée.
@@ -306,6 +248,38 @@ public class CaCalendrier {
         for (Double montant : montantsParSemaine.values()) {
             if (montant != null) {
                 totalMois += montant;
+            }
+        }
+        return totalMois;
+    }
+
+    /**
+     * Retourne le nombre de ventes d'un mois pour une semaine donnée.
+     * Retourne zéro si ce mois ne contient pas cette semaine.
+     */
+    public int getNbVenteHebdomadaire(String mois, int numeroSemaine) {
+        Map<Integer, Integer> nbVentesParSemaine = nbVenteHebdoParMois.get(mois);
+        if (nbVentesParSemaine == null) {
+            return 0;
+        }
+
+        Integer nb = nbVentesParSemaine.get(numeroSemaine);
+        return nb == null ? 0 : nb;
+    }
+
+    /**
+     * Retourne le nombre total de ventes de toutes les semaines d'un mois.
+     */
+    public int getTotalNbVenteHebdomadaire(String mois) {
+        Map<Integer, Integer> nbVentesParSemaine = nbVenteHebdoParMois.get(mois);
+        if (nbVentesParSemaine == null) {
+            return 0;
+        }
+
+        int totalMois = 0;
+        for (Integer nb : nbVentesParSemaine.values()) {
+            if (nb != null) {
+                totalMois += nb;
             }
         }
         return totalMois;
