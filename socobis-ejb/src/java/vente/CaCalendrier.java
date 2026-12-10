@@ -235,6 +235,10 @@ public class CaCalendrier {
         return montant == null ? 0.0 : montant;
     }
 
+    
+
+    
+
     /**
      * Retourne la somme de toutes les semaines d'un mois.
      */
